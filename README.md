@@ -1,138 +1,419 @@
-# ⬡ CloudOps NOC Monitoring Dashboard
+<div align="center">
 
-A production-grade Network Operations Centre dashboard built with Flask + Chart.js,
-modelled on Grafana / AWS CloudWatch. Real-time metrics, incident detection, service
-monitoring, and an alert engine — all in a dark industrial UI.
+# 🐳 CloudOps Monitoring Dashboard
+
+Real-Time **System Monitoring Dashboard** built with **Python Flask**, containerized using **Docker**, published to **Docker Hub**, and deployed on **AWS EC2**.
+
+![Python](https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge\&logo=python)
+![Flask](https://img.shields.io/badge/Flask-Web%20Framework-black?style=for-the-badge\&logo=flask)
+![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge\&logo=docker)
+![AWS](https://img.shields.io/badge/AWS-EC2-FF9900?style=for-the-badge\&logo=amazonaws)
+![Linux](https://img.shields.io/badge/Linux-Ubuntu-E95420?style=for-the-badge\&logo=ubuntu)
+![Docker Hub](https://img.shields.io/badge/Docker%20Hub-Published-2496ED?style=for-the-badge\&logo=docker)
+![GitHub](https://img.shields.io/badge/GitHub-Portfolio-black?style=for-the-badge\&logo=github)
+
+> 🚀 A production-style CloudOps Monitoring Dashboard that collects real-time system metrics, runs inside a Docker container, is published to Docker Hub, and is deployed on AWS EC2.
+
+</div>
 
 ---
 
-## Architecture
+# 📖 Overview
 
+This project demonstrates a complete **containerized cloud deployment workflow** by building a real-time monitoring dashboard using **Python Flask**.
+
+The application monitors system resources and displays them through an interactive dashboard while following modern DevOps practices.
+
+The deployment pipeline includes:
+
+* 🐍 Python Flask Application
+* 📊 Live System Monitoring
+* 🐳 Docker Containerization
+* 📦 Docker Hub Image Registry
+* ☁️ AWS EC2 Deployment
+* 🐧 Linux Server Administration
+
+---
+
+# 📑 Table of Contents
+
+* 📖 Overview
+* 🏛️ Architecture
+* 🔄 Deployment Workflow
+* ✨ Features
+* 🛠️ Technologies Used
+* 📂 Project Structure
+* ⚙️ Prerequisites
+* 🚀 Quick Start
+* 🐳 Docker Commands
+* ☁️ AWS EC2 Deployment
+* 📸 Screenshots
+* 🎓 Learning Outcomes
+* 📚 Skills Demonstrated
+* 🎯 Resume Highlights
+* 🚀 Future Improvements
+* 📄 License
+* 👨‍💻 Author
+
+---
+
+# 🏛️ Architecture
+
+```mermaid
+flowchart LR
+
+User["🌍 User Browser"]
+
+subgraph AWS["☁️ AWS Cloud"]
+    EC2["EC2 Ubuntu Instance"]
+    Docker["🐳 Docker Engine"]
+    Container["CloudOps Dashboard Container"]
+    Flask["🐍 Flask Application"]
+    Metrics["📊 System Metrics"]
+end
+
+User -->|HTTP Request| EC2
+EC2 --> Docker
+Docker --> Container
+Container --> Flask
+Flask --> Metrics
+Metrics --> Flask
+Flask --> User
 ```
-cloudops/
-├── app.py                  # Flask backend — metrics engine
-├── requirements.txt
-├── start.sh                # One-command launcher
-├── logs/
-│   └── alerts.log          # Persistent alert log (auto-created)
+
+---
+
+# 🔄 Deployment Workflow
+
+```mermaid
+flowchart LR
+
+subgraph Local["💻 Local Development"]
+
+A["🐍 Flask Application"]
+B["🐳 Docker Build"]
+C["📦 Docker Image"]
+
+end
+
+subgraph Registry["📦 Docker Hub"]
+
+D["Image Repository"]
+
+end
+
+subgraph Cloud["☁️ AWS EC2"]
+
+E["Ubuntu Server"]
+F["Docker Engine"]
+G["Running Container"]
+
+end
+
+H["🌍 Users"]
+
+A -->|docker build| B
+B --> C
+C -->|docker push| D
+D -->|docker pull| E
+E --> F
+F --> G
+H -->|HTTP :5000| G
+```
+
+---
+
+# ✨ Features
+
+* ✅ Real-Time CPU Monitoring
+* ✅ Memory Usage Monitoring
+* ✅ Disk Usage Monitoring
+* ✅ Network Statistics
+* ✅ Alert Logging
+* ✅ Responsive Dashboard
+* ✅ Docker Containerization
+* ✅ Docker Hub Image Deployment
+* ✅ AWS EC2 Hosting
+* ✅ Linux Server Deployment
+
+---
+
+# 🛠️ Technologies Used
+
+| Technology   | Purpose             |
+| ------------ | ------------------- |
+| Python       | Backend Development |
+| Flask        | Web Framework       |
+| psutil       | System Monitoring   |
+| HTML5        | Dashboard UI        |
+| CSS3         | Styling             |
+| JavaScript   | Dynamic Charts      |
+| Docker       | Containerization    |
+| Docker Hub   | Image Registry      |
+| AWS EC2      | Cloud Hosting       |
+| Ubuntu Linux | Server OS           |
+| Git          | Version Control     |
+| GitHub       | Source Code Hosting |
+
+---
+
+# 📂 Project Structure
+
+```text
+cloudops-monitoring-dashboard/
+│
+├── static/
+│   ├── css/
+│   ├── js/
+│   └── images/
+│
 ├── templates/
-│   └── index.html          # Dashboard HTML shell
-└── static/
-    ├── css/
-    │   └── dashboard.css   # Dark NOC theme — CSS variables, grid layout
-    └── js/
-        └── dashboard.js    # Chart.js + Fetch API polling loop
+│   └── index.html
+│
+├── screenshots/
+│   ├── dashboard.png
+│   ├── docker-build.png
+│   ├── dockerhub.png
+│   ├── ec2-instance.png
+│   └── deployed-app.png
+│
+├── app.py
+├── requirements.txt
+├── Dockerfile
+├── .dockerignore
+├── .gitignore
+├── README.md
+└── start.sh
 ```
-
-## Stack
-
-| Layer       | Technology                          |
-|-------------|-------------------------------------|
-| Backend     | Python 3.10+ · Flask 3.x            |
-| Metrics     | psutil (CPU, RAM, Disk, Net, Temp)  |
-| Time-series | `collections.deque` ring buffer     |
-| Frontend    | Vanilla JS ES2022 + Chart.js 4.x    |
-| Fonts       | JetBrains Mono · Space Grotesk      |
-| Transport   | Fetch API, JSON, polling @ 2 s      |
 
 ---
 
-## Quick Start
+# ⚙️ Prerequisites
 
-### Option A — Shell script (recommended)
+Before starting, ensure you have:
+
+* Docker
+* Docker Hub Account
+* AWS Account
+* EC2 Instance
+* Git
+* GitHub
+
+---
+
+# 🚀 Quick Start
+
+### Clone Repository
 
 ```bash
-chmod +x start.sh
-./start.sh
+git clone https://github.com/yourusername/cloudops-monitoring-dashboard.git
+
+cd cloudops-monitoring-dashboard
 ```
 
-### Option B — Manual
+### Build Docker Image
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python app.py
+docker build -t cloudops-dashboard .
 ```
 
-Open **http://localhost:5000** in your browser.
-
----
-
-## API Endpoints
-
-| Endpoint    | Description                                         |
-|-------------|-----------------------------------------------------|
-| `GET /`     | Dashboard UI                                        |
-| `GET /metrics` | CPU, RAM, disk, network history, incidents, alerts |
-| `GET /services` | Service health (nginx, flask, ssh, redis, …)    |
-| `GET /network`  | Traffic stats, connections, packet rates        |
-
-### Sample `/metrics` response (abridged)
-
-```json
-{
-  "timestamp": "14:32:07",
-  "server": { "hostname": "ec2-prod-01", "os": "Linux 6.x", "public_ip": "…" },
-  "current": {
-    "cpu":  { "value": 45.2, "severity": "OK" },
-    "mem":  { "value": 62.1, "severity": "WARNING", "used_gb": 10.2, "total_gb": 16.0 },
-    "disk": { "value": 30.0, "severity": "OK" }
-  },
-  "history": { "timestamps": […], "cpu": […], "mem": […], "disk": […], "net_in": […], "net_out": […] },
-  "health":  { "score": 92, "incident": "WARNING" },
-  "incidents": [ { "time": "14:30:01", "severity": "WARNING", "message": "…" } ],
-  "alerts":    [ { "time": "14:30:01", "level": "WARNING",  "message": "…" } ]
-}
-```
-
----
-
-## Alert Thresholds (configurable in `app.py`)
-
-| Metric | Warning | Critical |
-|--------|---------|----------|
-| CPU    | 70%     | 85%      |
-| Memory | 75%     | 90%      |
-| Disk   | 80%     | 90%      |
-
-Alerts are:
-- Rendered live in the **Alert Stream** panel
-- Written to `logs/alerts.log` with timestamps
-
----
-
-## Dashboard Sections
-
-1. **Real-Time Charts** — CPU · RAM · Disk · Network I/O (Chart.js, 30-point rolling window)
-2. **Metric Cards** — Current values, status badges, progress bars
-3. **Incident Management** — Health gauge (0–100), incident timeline
-4. **Service Status** — LED indicators for Nginx, Flask, SSH, Redis, PostgreSQL
-5. **Network Traffic** — Inbound/outbound bars, connections, packet rates
-6. **System Insights** — Load average, processes, swap, temperature, uptime
-7. **Alert Stream** — Live severity-coded alert feed
-
----
-
-## Production Deployment
+### Run Docker Container
 
 ```bash
-# gunicorn (recommended)
-pip install gunicorn
-gunicorn -w 1 -b 0.0.0.0:5000 --timeout 30 app:app
-
-# systemd service
-# Copy cloudops.service to /etc/systemd/system/ and enable it
+docker run -d -p 5000:5000 --name cloudops cloudops-dashboard
 ```
 
-> **Note**: Use a single worker (`-w 1`) to preserve the shared deque state.
-> For multi-process deployments, migrate state to Redis.
+### Open Application
+
+```
+http://localhost:5000
+```
 
 ---
 
-## Customisation
+# 🐳 Docker Commands
 
-- **Thresholds**: Edit `CPU_WARN`, `CPU_CRIT` etc. at the top of `app.py`
-- **History length**: Change `HISTORY_LENGTH` (default 90 = 3 minutes at 2 s intervals)
-- **Services**: Add entries to the `probe()` calls in `/services` endpoint
-- **Colors**: Edit CSS variables in `dashboard.css` `:root` block
-- **Refresh rate**: Change `REFRESH_MS` in `dashboard.js` (default 2000 ms)
+### Build Image
+
+```bash
+docker build -t cloudops-dashboard .
+```
+
+### List Images
+
+```bash
+docker images
+```
+
+### Run Container
+
+```bash
+docker run -d -p 5000:5000 --name cloudops cloudops-dashboard
+```
+
+### Stop Container
+
+```bash
+docker stop cloudops
+```
+
+### Start Container
+
+```bash
+docker start cloudops
+```
+
+### Push Image
+
+```bash
+docker push yourdockerhubusername/cloudops-dashboard:v1
+```
+
+---
+
+# ☁️ AWS EC2 Deployment
+
+### Pull Docker Image
+
+```bash
+docker pull yourdockerhubusername/cloudops-dashboard:v1
+```
+
+### Run Container
+
+```bash
+docker run -d \
+-p 5000:5000 \
+--restart unless-stopped \
+--name cloudops \
+yourdockerhubusername/cloudops-dashboard:v1
+```
+
+### Access Dashboard
+
+```
+http://<EC2-PUBLIC-IP>:5000
+```
+
+---
+
+# 📸 Project Screenshots
+
+## Dashboard
+
+```
+screenshots/dashboard.png
+```
+
+---
+
+## Docker Build
+
+```
+screenshots/docker-build.png
+```
+
+---
+
+## Docker Hub Repository
+
+```
+screenshots/dockerhub.png
+```
+
+---
+
+## AWS EC2 Instance
+
+```
+screenshots/ec2-instance.png
+```
+
+---
+
+## Live Deployment
+
+```
+screenshots/deployed-app.png
+```
+
+---
+
+# 🎓 Learning Outcomes
+
+Through this project, I gained practical experience with:
+
+* Docker Containerization
+* Docker Image Publishing
+* Docker Hub Registry
+* AWS EC2 Deployment
+* Linux Server Administration
+* Flask Web Development
+* Cloud Deployment Workflow
+* Git & GitHub
+
+---
+
+# 📚 Skills Demonstrated
+
+* Python
+* Flask
+* Docker
+* Docker Hub
+* Linux
+* AWS EC2
+* Cloud Deployment
+* System Monitoring
+* Git
+* GitHub
+* DevOps Fundamentals
+
+---
+
+# 🎯 Resume Highlights
+
+* Built a real-time CloudOps Monitoring Dashboard using Python Flask.
+* Containerized the application using Docker for consistent deployments.
+* Published Docker images to Docker Hub for version-controlled distribution.
+* Deployed the application on AWS EC2 using Docker.
+* Configured Linux server environment and container networking.
+* Implemented real-time monitoring for CPU, Memory, Disk, and Network utilization.
+
+---
+
+# 🚀 Future Improvements
+
+* HTTPS using Nginx & Let's Encrypt
+* Docker Compose
+* GitHub Actions CI/CD
+* Kubernetes Deployment
+* Prometheus Integration
+* Grafana Dashboard
+* AWS CloudWatch Monitoring
+* Multi-Container Architecture
+
+---
+
+# 📄 License
+
+This project is licensed under the MIT License.
+
+---
+
+# 👨‍💻 Author
+
+**Vanshaj Rawat**
+
+📧 [studios.pixelnest@gmail.com](mailto:studios.pixelnest@gmail.com)
+
+📧 [vanshajrawat698@gmail.com](mailto:vanshajrawat698@gmail.com)
+
+🔗 GitHub: https://github.com/VANSHAJ-CLOUD-ENGINEERING-GIT
+
+---
+
+<div align="center">
+
+⭐ If you found this project helpful, consider giving it a star!
+
+</div>
